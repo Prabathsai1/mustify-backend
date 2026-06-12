@@ -18,9 +18,9 @@ const adminVerification = require("./middleware/adminVerification.js")
 const WaitingApprovalData=require("./routers/music.routes/adminData.route.js")
 const cors=require("cors")
 const app = express()
-
+app.set("trust proxy", 1);
 app.use(cors({
- origin: 'http://localhost:5173',
+ origin: "https://mustify.onrender.com",
  credentials: true
 }))
 app.use(cookie())
@@ -29,7 +29,8 @@ app.use((session({
     resave: false,
     saveUninitialized: false,
     secret: env.sessionToken,
-     cookie: { maxAge: 60 * 60 * 1000, httpOnly: true, sameSite: "none" },
+     cookie: { maxAge: 60 * 60 * 1000, httpOnly: true,sameSite: "none",  
+    secure: true  },
     store: mongo.MongoStore.create({ mongoUrl: env.sessionDB, collectionName: "sessions" })
 
 })))
