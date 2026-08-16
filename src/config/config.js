@@ -1,22 +1,22 @@
 const env=require('dotenv')
 env.config()
 if(!process.env.dbString){
-throw new error("db string is missing in the dotenv")
+throw new Eror("db string is missing in the dotenv")
 }
 if(!process.env.accessToken){
-throw new error("accessToken is missing in the dotenv")
+throw new Error("accessToken is missing in the dotenv")
 }
 if(!process.env.refreshToken){
-throw new error("refreshToken is missing in the dotenv")
+throw new Error("refreshToken is missing in the dotenv")
 }
 if(!process.env.sessionToken){
-throw new error("sessionToken is missing in the dotenv")
+throw new Error("sessionToken is missing in the dotenv")
 }
 if(!process.env.sessiondb){
-throw new error("sessiondb is missing in the dotenv")
+throw new Error("sessiondb is missing in the dotenv")
 }
 if(!process.env.ImageKit){
-throw new error("imagekit privatekey is missing in the dotenv")
+throw new Error("imagekit privatekey is missing in the dotenv")
 }
 const secret={db:process.env.dbString,
               accessToken:process.env.accessToken,
